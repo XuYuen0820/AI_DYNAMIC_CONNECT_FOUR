@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Connect Four</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <p class="eyebrow">A fresh take on a classic</p>
+        <h1>Dynamic Connect Four</h1>
+        <p class="subtitle">Make a line of four. Watch out for the changing board.</p>
+      </div>
+      <button id="restartBtn" class="button new-game">New game</button>
+    </header>
+
+    <section class="settings-panel" aria-label="Game settings">
+      <div class="setting-group">
+        <h2>Game mode</h2>
+        <div class="choice-list">
+          <button class="choice-button active" data-setting="mode" data-value="pvai" aria-pressed="true">Player vs AI</button>
+          <button class="choice-button" data-setting="mode" data-value="pvp" aria-pressed="false">Player vs Player</button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <h2>AI algorithm</h2>
+        <div class="choice-list">
+          <button class="choice-button active" data-setting="algorithm" data-value="alphabeta" aria-pressed="true">Alpha-Beta Pruning</button>
+          <button class="choice-button" data-setting="algorithm" data-value="minimax" aria-pressed="false">Minimax</button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <h2>Search depth</h2>
+        <div class="choice-list">
+          <button class="choice-button" data-setting="depth" data-value="2" aria-pressed="false">2 placements</button>
+          <button class="choice-button active" data-setting="depth" data-value="4" aria-pressed="true">4 placements</button>
+          <button class="choice-button" data-setting="depth" data-value="6" aria-pressed="false">6 placements</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-area">
+      <div class="game-info">
+        <div class="turn-indicator">
+          <span id="turnDisc" class="disc red"></span>
+          <div><strong id="turnText">Red's turn</strong><small id="phaseText">Normal action</small></div>
+        </div>
+        <div id="gameStatus" class="status-pill">Game in progress</div>
+      </div>
+
+      <div class="board-wrap">
+        <p class="board-hint">Choose a column by clicking any cell in it.</p>
+        <div id="board" class="board" role="grid" aria-label="Connect Four board"></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="legend-disc red"></i> Red</span>
+        <span><i class="legend-disc yellow"></i> Yellow</span>
+        <span><i class="legend-block"></i> Blocked cell</span>
+        <span><i class="legend-bonus"></i> Bonus column</span>
+      </div>
+
+      <section class="details-panel">
+        <div class="detail-item"><span>Bonus column</span><strong id="bonusLabel">—</strong></div>
+        <div class="detail-item"><span>AI decision</span><strong id="aiDecision">Not started</strong></div>
+        <div class="detail-item"><span>Evaluation score</span><strong id="aiScore">—</strong></div>
+        <div class="detail-item"><span>Visited nodes</span><strong id="visitedNodes">0</strong></div>
+        <div class="detail-item"><span>Algorithm</span><strong id="usedAlgorithm">Alpha-Beta</strong></div>
+      </section>
+      <p id="message" class="message" aria-live="polite">Red goes first. Choose a column.</p>
+      <p class="rules-note">A normal move in the bonus column grants one extra move. Blocked cells change how discs fall. Connect four horizontally, vertically or diagonally to win.</p>
+    </section>
+    <footer class="footer">Dynamic Connect Four <span>Minimax · Alpha-Beta Pruning</span></footer>
+  </main>
+  <script src="js/game.js"></script>
+  <script src="js/pvp.js"></script>
+  <script src="js/pvai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
