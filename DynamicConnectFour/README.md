@@ -78,11 +78,11 @@ DynamicConnectFour/
 
 ## Team Contributions
 
-- **Rules Designer ():** Designed the Bonus Column, Blocked Cells, and special gravity rules; documented edge cases, paper rounds, and the final game rules summary in `README.md`.
-- **Search Engineer ():** Documented and traced the Minimax and Alpha-Beta Pruning logic in `game.js` (state representation, terminal scores, move ordering, and cutoff depth) and prepared the worked MAX/MIN search tree with pruning marked (`α ≥ β`).
+- **Rules Designer (LIEW SHAN NENG):** Designed the Bonus Column, Blocked Cells, and special gravity rules; documented edge cases, paper rounds, and the final game rules summary in `README.md`.
+- **Search Engineer (EII ZHI HUI):** Documented and traced the Minimax and Alpha-Beta Pruning logic in `game.js` (state representation, terminal scores, move ordering, and cutoff depth) and prepared the worked MAX/MIN search tree with pruning marked (`α ≥ β`).
 - **GUI Developer (WONG JIA KAI):** Built the core playable game (`index.html`, `css/styles.css`, `js/game.js`, `js/app.js`, `js/pvp.js`, and `js/pvai.js`) with keyboard accessibility, responsive layout, and live search feedback.
 - **Tester & Release Lead (AW XU YUEN):** Created `js/test.js` and `tests.html`, ran automated Minimax vs. Alpha-Beta comparisons, published the repository to GitHub, and configured GitHub Pages deployment.
-- **QA & Documentation Lead ():** Completed the manual test table (gameplay, restart, illegal inputs, and mobile layout), verified the live GitHub Pages site in an incognito window, and validated the downloaded Source ZIP offline.
+- **QA & Documentation Lead (CHOONG SIN QI):** Completed the manual test table (gameplay, restart, illegal inputs, and mobile layout), verified the live GitHub Pages site in an incognito window, and validated the downloaded Source ZIP offline.
 
 ## Verification & Testing
 
