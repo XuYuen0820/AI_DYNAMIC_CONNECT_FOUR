@@ -1,9 +1,7 @@
 # Dynamic Connect Four — Search Algorithm Notes & Worked Trace
 
-**Role:** Search Engineer  
-**Implementation:** `js/game.js`  
-**Algorithms:** Depth-Limited Minimax (`n-ply-look-ahead`) and Alpha-Beta Pruning  
-**Players:** Yellow (`"Y"`) = **MAX** (AI), Red (`"R"`) = **MIN** (Human)
+**Algorithms:** Minimax (`n-ply-look-ahead`) and Alpha-Beta Pruning  
+**Players:** Yellow (`"Y"`) = **MAX** , Red (`"R"`) = **MIN** 
 
 ---
 
@@ -11,11 +9,11 @@
 
 Dynamic Connect Four is a **deterministic, two-player, zero-sum, perfect-information** game. Once the initial board layout (3 Blocked Cells and 1 Bonus Column) is generated, there is no further randomness and both players have complete visibility of the game state.
 
-Because expanding the full 6×7 game tree to terminal leaves is intractable (search cost grows exponentially with branching factor $B$ and depth $L$: $T = \frac{B(B^L - 1)}{B - 1}$), we use:
-- **Depth-Limited Minimax (`n-ply-look-ahead`):** Searches to a fixed depth limit, applies a heuristic evaluation function at the cutoff ply, and propagates values bottom-up (MAX selects the maximum child; MIN selects the minimum child).
-- **Alpha-Beta Pruning:** Searches depth-first using two bounds — **`α`** (best score guaranteed for MAX, initialized to `-∞`, never decreases) and **`β`** (best score guaranteed for MIN, initialized to `+∞`, never increases) — and prunes branches whenever **`α ≥ β`**. It guarantees the **exact same optimal score and move** as Minimax while visiting significantly fewer nodes.
+Because expanding the full 6×7 game tree to terminal leaves is intractable, we use:
+- **Depth-Limited Minimax (`n-ply-look-ahead`):** Searches to a fixed depth limit, applies a heuristic evaluation function at the cutoff ply, and propagates values bottom-up (MAX selects the maximum child, MIN selects the minimum child).
+- **Alpha-Beta Pruning:** Searches depth-first using two bounds which are **`α`** (best score guaranteed for MAX, initialized to `-∞`, never decreases) and **`β`** (best score guaranteed for MIN, initialized to `+∞`, never increases) ,and prunes branches whenever **`α ≥ β`**. It guarantees the **exact same optimal score and move** as Minimax while visiting significantly fewer nodes.
 
-*(Note on Heuristic Behavior: Admissibility ($h(n) \le h^*(n)$) and Monotonicity/Consistency apply to single-player A\* shortest-path search. In two-player adversarial games, our heuristic evaluation `evaluateState(s)` and informed move ordering `orderMoves(s, moves)` guide search efficiency and maximize Alpha-Beta cutoffs.)*
+*(Note on Heuristic Behavior: Admissibility (h(n) ≤ h*(n)) and Monotonicity/Consistency apply to single-player A\* shortest-path search. In two-player adversarial games, our heuristic evaluation `evaluateState(s)` and informed move ordering `orderMoves(s, moves)` guide search efficiency and maximize Alpha-Beta cutoffs.)
 
 ---
 
@@ -30,7 +28,7 @@ Each game state is stored as a plain JavaScript object (created by `createInitia
 | `bonusColumn` | `number` (`0`–`6`) | Column index that grants a `BONUS` extra placement when played during a `NORMAL` turn. |
 | `currentPlayer` | `"R" \| "Y"` | Active player (`"R"` always moves first). |
 | `turnPhase` | `"NORMAL" \| "BONUS"` | `"NORMAL"` for standard turns; `"BONUS"` for the mandatory extra placement after using `bonusColumn`. |
-| `gameStatus` | `"PLAYING" \| "RED_WINS" \| "YELLOW_WINS" \| "DRAW"` | Terminal/non-terminal status checked before any cutoff. |
+| `gameStatus` | `"PLAYING" \| "RED_WINS" \| "YELLOW_WINS" \| "DRAW"` | Terminal or non-terminal status checked before any cutoff. |
 
 **Key Transition Rules:**
 - **Special Gravity (`getLandingRow`):** In columns with a Blocked Cell, discs fill empty cells *below* the Blocked Cell from bottom (`row = 5`) upward first. Only after the lower segment is full do discs land *above* the Blocked Cell (`block.row - 1` upward).
